@@ -13,6 +13,10 @@ document.getElementById('btnComunidad').addEventListener('click', function () {
   navigator.geolocation.getCurrentPosition(
     // Éxito: el usuario dio permiso y el GPS está encendido
     function (posicion) {
+      // Guardamos las coordenadas para enviarlas con el formulario
+      sessionStorage.setItem('latitud', posicion.coords.latitude);
+      sessionStorage.setItem('longitud', posicion.coords.longitude);
+
       mensaje.textContent = '✅ ¡Ubicación activada! Redirigiendo...';
       setTimeout(() => { window.location.href = 'gracias.html'; }, 1500);
     },

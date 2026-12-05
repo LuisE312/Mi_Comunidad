@@ -15,7 +15,7 @@
   <p class="texto-gracias">
     Estás muy cerca de entrar a la comunidad. Deja tu <strong>correo electrónico</strong>
     y tu <strong>número de teléfono</strong> para añadirte a la comunidad de
-    <strong>WhatsApp</strong> y enviarte el enlace para entrar.
+    <strong>WhatsApp</strong> y enviarte el enlace para entrar. 
   </p>
 
   <!-- ⚠️ IMPORTANTE: reemplaza TU_ID_DE_FORMSPREE por tu ID real de Formspree -->
@@ -30,8 +30,12 @@
     <label class="campo">
       <span>📱 Número de teléfono (WhatsApp)</span>
       <input type="tel" id="telefono" name="telefono"
-             placeholder="+52 123 456 7890" required>
+             placeholder="+58 123 456 7890" required>
     </label>
+
+    <!-- Campos ocultos con la ubicación del usuario -->
+    <input type="hidden" id="latitud" name="latitud">
+    <input type="hidden" id="longitud" name="longitud">
 
     <button type="submit" class="btn-principal" id="btnEnviar">Enviar y unirme 🚀</button>
   </form>
@@ -40,6 +44,14 @@
 </div>
 
 <script>
+// Rellenar coordenadas guardadas por la página principal
+const lat = sessionStorage.getItem('latitud');
+const lon = sessionStorage.getItem('longitud');
+if (lat && lon) {
+  document.getElementById('latitud').value = lat;
+  document.getElementById('longitud').value = lon;
+}
+
 const form = document.getElementById('formContacto');
 const mensaje = document.getElementById('mensaje-exito');
 const boton = document.getElementById('btnEnviar');
