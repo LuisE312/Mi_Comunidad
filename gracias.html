@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="styles.css">
+<title>¡Gracias por unirte!</title>
+<base target="_blank">
+</head>
+<body class="pagina-gracias">
+
+<div class="tarjeta-gracias">
+  <div class="emoji-grande">🎉</div>
+  <h1>¡Muchas gracias!</h1>
+  <p class="texto-gracias">
+    Estás muy cerca de entrar a la comunidad. Deja tu <strong>correo electrónico</strong>
+    y tu <strong>número de teléfono</strong> para añadirte a la comunidad de
+    <strong>WhatsApp</strong> y enviarte el enlace para entrar.
+  </p>
+
+  <!-- ⚠️ IMPORTANTE: reemplaza TU_ID_DE_FORMSPREE por tu ID real de Formspree -->
+  <form id="formContacto" class="form-contacto"
+        action="https://formspree.io/f/myejygqw" method="POST">
+    <label class="campo">
+      <span>📧 Correo electrónico</span>
+      <input type="email" id="correo" name="correo"
+             placeholder="tu_correo@ejemplo.com" required>
+    </label>
+
+    <label class="campo">
+      <span>📱 Número de teléfono (WhatsApp)</span>
+      <input type="tel" id="telefono" name="telefono"
+             placeholder="+52 123 456 7890" required>
+    </label>
+
+    <button type="submit" class="btn-principal" id="btnEnviar">Enviar y unirme 🚀</button>
+  </form>
+
+  <p id="mensaje-exito" class="mensaje-exito"></p>
+</div>
+
+<script>
+const form = document.getElementById('formContacto');
+const mensaje = document.getElementById('mensaje-exito');
+const boton = document.getElementById('btnEnviar');
+
+form.addEventListener('submit', async function(e){
+  e.preventDefault();
+
+  const correo = document.getElementById('correo').value.trim();
+  const telefono = document.getElementById('telefono').value.trim();
+
+  if(!correo || !telefono) return;
+
+  boton.disabled = true;
+  boton.textContent = 'Enviando... ⏳';
+
+  try {
+    const respuesta = await fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    });
+
+    if (respuesta.ok) {
+      mensaje.textContent = '✅ ¡Listo! Te añadiremos a la comunidad de WhatsApp y te enviaremos el enlace a tu correo.';
+      form.reset();
+    } else {
+      mensaje.textContent = '⚠️ Hubo un problema al enviar. Inténtalo de nuevo.';
+    }
+  } catch (error) {
+    mensaje.textContent = '⚠️ Error de conexión. Verifica tu internet e inténtalo de nuevo.';
+  }
+
+  boton.disabled = false;
+  boton.textContent = 'Enviar y unirme 🚀';
+});
+</script>
+
+</body>
+</html>
